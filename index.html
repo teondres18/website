@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#090d20">
   <link rel="canonical" href="https://teondres.com/">
   <link rel="icon" type="image/webp" href="cubo.webp">
-  <link rel="stylesheet" href="estilos.css?v=pikku-raiz-1">
-  <script defer src="main.js?v=pikku-raiz-1"></script>
+  <link rel="stylesheet" href="teondres-v2.css">
+  <script defer src="teondres-v2.js"></script>
 </head>
 <body id="inicio">
   <!-- Símbolos compartidos por la cabecera y las publicaciones. -->
@@ -42,6 +42,56 @@
     <symbol id="i-externo" viewBox="0 0 24 24">
       <path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <!-- Iconos de la interfaz de Comunidad -->
+    <symbol id="i-pausa" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></symbol>
+    <symbol id="i-reproducir" viewBox="0 0 24 24"><path d="M6 3v18l15-9Z"/></symbol>
+    <symbol id="i-corona" viewBox="0 0 120 110">
+      <g stroke="#322050" stroke-linejoin="round" stroke-width="4">
+        <path fill="#ffcb43" d="M8 29l28 21 24-37 24 37 28-21-11 57H19Z"/>
+        <path fill="#ffe883" stroke="none" d="M11 34l26 20 23-37v15L39 66Z"/>
+        <path fill="#f49028" stroke="none" d="M16 60l24 12 20-9 20 9 24-12-5 24H21Z"/>
+        <rect fill="#ffb637" x="16" y="80" width="88" height="17" rx="6"/>
+        <path stroke="#fff19b" stroke-width="4" stroke-linecap="round" d="M23 85h73"/>
+        <g fill="#fff291"><circle cx="10" cy="28" r="7"/><circle cx="60" cy="12" r="8"/><circle cx="110" cy="28" r="7"/></g>
+        <path fill="#ff4762" stroke-width="3" d="M60 40 72 56 60 72 48 56Z"/>
+        <path fill="#ff94a6" stroke="none" d="M60 43v13h-9Z"/>
+        <g fill="#50f5ff" stroke-width="2.8"><circle cx="31" cy="62" r="5"/><circle cx="89" cy="62" r="5"/></g>
+      </g>
+    </symbol>
+    <symbol id="i-diamante" viewBox="0 0 120 110">
+      <path fill="#41caff" d="M4 38 26 12H94L116 38 60 101Z"/>
+      <path fill="#a1f4ff" d="M4 38 26 12 39 38ZM82 38 94 12H26L39 38 60 12Z"/>
+      <path fill="#d8ffff" d="M39 38 60 12 82 38Z"/>
+      <path fill="#6fe9ff" d="M39 38H82L60 101Z"/>
+      <path fill="#3b7ff4" d="M4 38H39L60 101ZM82 38 94 12 116 38Z"/>
+      <path fill="#2451c3" d="M82 38H116L60 101Z"/>
+      <path fill="none" stroke="#182653" stroke-linejoin="round" stroke-width="3.8" d="M4 38 26 12H94L116 38 60 101Z M4 38H116 M26 12 39 38 60 101 82 38 94 12 M39 38 60 12 82 38"/>
+      <path fill="white" d="m83 19 4 14 14 5-14 4-4 15-5-15-14-4 14-5Z"/>
+    </symbol>
+    <symbol id="i-roles" viewBox="0 0 120 120">
+      <g stroke="#192244" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(-7 32 32)">
+          <rect x="6" y="6" width="51" height="51" rx="12" fill="#ffb677"/>
+          <path fill="#fff1d8" d="M16 32c0-11 8-17 17-16 10 0 17 7 16 16-1 6-5 8-10 6-6-2-8 0-6 6 0 6-17 2-17-12Z"/>
+          <g stroke="none"><circle cx="23" cy="30" r="3.1" fill="#ef4655"/><circle cx="30" cy="23" r="3.1" fill="#8150cf"/><circle cx="40" cy="26" r="3.1" fill="#288dbd"/><circle cx="25" cy="38" r="2.6" fill="#149e8d"/></g>
+        </g>
+        <g transform="rotate(6 89 32)">
+          <rect x="64" y="6" width="51" height="51" rx="12" fill="#eb9be3"/>
+          <path fill="#fff3ff" d="M82 26v-6l18-4v6Z"/>
+          <path fill="none" d="M82 26v12m18-16v12"/>
+          <ellipse fill="#192244" cx="77.4" cy="40" rx="5" ry="3.8"/><ellipse fill="#192244" cx="95.4" cy="36" rx="5" ry="3.8"/>
+        </g>
+        <g transform="rotate(5 32 89)">
+          <rect x="6" y="64" width="51" height="51" rx="12" fill="#75eee2"/>
+          <path fill="none" stroke-width="3.8" d="m22 82-7 7 7 7m19-14 7 7-7 7m-6-18-7 22"/>
+        </g>
+        <g transform="rotate(-7 89 89)">
+          <rect x="64" y="64" width="51" height="51" rx="12" fill="#a5a4ff"/>
+          <path fill="#f8f6ff" d="M71 96l3-11q2-7 9-6 6 2 13 0 7-1 9 6l3 11q0 9-7 4l-6-6H84l-6 6q-7 5-7-4Z"/>
+          <path d="M78 87h7m-3.5-3.5v7 M96 89h.1m3.5-4h.1"/>
+        </g>
+      </g>
+    </symbol>
   </svg>
 
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -53,7 +103,7 @@
       <nav class="menu" aria-label="Principal">
         <a href="#inicio" aria-current="location">Inicio</a>
         <button type="button" id="ver-proyecto" aria-haspopup="dialog" aria-controls="proyecto">Proyecto</button>
-        <a href="#comunidad">Comunidad</a>
+        <button type="button" id="ver-comunidad" aria-haspopup="dialog" aria-controls="comunidad">Comunidad</button>
       </nav>
       <nav class="redes" aria-label="Redes sociales">
         <a target="_blank" rel="noopener noreferrer" data-red="tiktok" aria-label="TikTok" href="https://www.tiktok.com/@teondres"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
@@ -141,7 +191,7 @@
       </div>
     </section>
 
-    <section class="ancho comunidad" id="comunidad" aria-labelledby="titulo-redes">
+    <section class="ancho comunidad" id="redes" aria-labelledby="titulo-redes">
       <h2 id="titulo-redes"><svg aria-hidden="true"><use href="#i-estrella"/></svg>Videos y comunidad</h2>
       <div class="publicaciones">
         <a class="post" data-red="tiktok" data-card="tiktok" href="https://www.tiktok.com/@teondres" target="_blank" rel="noopener noreferrer">
@@ -191,7 +241,7 @@
         <a class="post" data-red="instagram" data-card="instagram" href="https://www.instagram.com/teondres/" target="_blank" rel="noopener noreferrer">
           <div class="imagen arte" aria-hidden="true">
             <span class="sprite izquierda caminando"></span>
-            <span class="sprite frente"></span>
+            <span class="sprite frente caminando"></span>
             <span class="sprite derecha caminando"></span>
           </div>
           <div class="pie-post">
@@ -209,31 +259,96 @@
     <a data-correo href="mailto:teondres18@gmail.com"><svg aria-hidden="true"><use href="#i-correo"/></svg><span>teondres18@gmail.com</span></a>
   </footer>
 
-  <dialog id="proyecto" aria-labelledby="titulo-proyecto">
+  <dialog id="proyecto" aria-label="Proyecto de Teondres" data-actual="pikku">
     <form method="dialog"><button class="cerrar" aria-label="Cerrar proyecto" autofocus>×</button></form>
     <div class="panel">
-      <div class="personaje">
-        <div class="retrato">
-          <div class="aura" aria-hidden="true">
-            <svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg>
-            <svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg>
-          </div>
-          <div id="vista" class="sprite frente" role="img" aria-label="Pikku de frente"></div>
-          <span class="nombre">Pikku</span>
+      <div class="personaje" role="group" aria-label="Galería de proyecto">
+        <button type="button" class="reproduccion" aria-label="Pausar presentación" title="Pausar presentación">
+          <svg aria-hidden="true"><use href="#i-pausa"/></svg><svg aria-hidden="true"><use href="#i-reproducir"/></svg>
+        </button>
+        <div class="retrato" aria-hidden="true">
+          <div class="aura"><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg></div>
+          <div class="pieza"></div>
+          <span class="nombre"></span>
         </div>
-        <div class="vistas" role="group" aria-label="Ver a Pikku desde otra dirección">
-          <button type="button" aria-pressed="true" aria-label="Pikku de frente" title="De frente" data-vista="frente"><span class="sprite frente"></span></button>
-          <button type="button" aria-pressed="false" aria-label="Pikku de perfil hacia la derecha" title="Perfil derecho" data-vista="derecha"><span class="sprite derecha"></span></button>
-          <button type="button" aria-pressed="false" aria-label="Pikku de espaldas" title="De espaldas" data-vista="espalda"><span class="sprite espalda"></span></button>
-          <button type="button" aria-pressed="false" aria-label="Pikku de perfil hacia la izquierda" title="Perfil izquierdo" data-vista="izquierda"><span class="sprite izquierda"></span></button>
+        <div class="vistas" role="group" aria-label="Elegir una vista y detener el avance automático">
+            <button type="button" data-vista="pikku" data-nombre="Pikku" aria-label="Pikku con su traje de aventura" title="Pikku" aria-pressed="true">
+              <span class="miniatura" aria-hidden="true"><span class="sprite frente"></span></span><span class="pista" aria-hidden="true"><span></span></span>
+            </button>
+            <button type="button" data-vista="arbol" data-nombre="Árbol" aria-label="Árbol de hojas doradas" title="Árbol" aria-pressed="false">
+              <span class="miniatura" aria-hidden="true"><img src="arbol.webp" width="410" height="409" alt=""></span><span class="pista" aria-hidden="true"><span></span></span>
+            </button>
+            <button type="button" data-vista="sendero" data-nombre="En el juego" aria-label="Pikku en el sendero, captura del prototipo en Unity" title="En el juego" aria-pressed="false">
+              <span class="miniatura" aria-hidden="true"><img src="sendero.webp" width="1338" height="669" alt=""></span><span class="pista" aria-hidden="true"><span></span></span>
+            </button>
+            <button type="button" data-vista="rocas" data-nombre="Rocas" aria-label="Rocas del escenario" title="Rocas" aria-pressed="false">
+              <span class="miniatura" aria-hidden="true"><img src="rocas.webp" width="200" height="200" alt=""></span><span class="pista" aria-hidden="true"><span></span></span>
+            </button>
         </div>
       </div>
       <div class="ficha">
         <p class="etiqueta"><svg aria-hidden="true"><use href="#i-estrella"/></svg>En desarrollo</p>
-        <h2 id="titulo-proyecto">Nuestro primer RPG</h2>
-        <p>Explora en tiempo real y decide cuándo luchar. Si te acercas a un enemigo por la espalda, puedes pasar sin que te vea.</p>
-        <p>Cuando empieza el combate, cada turno cuenta. Forma un equipo de hasta cuatro personajes y cuida su equilibrio para esquivar ataques y dar golpes críticos.</p>
-        <button class="boton" type="button" id="ir-correo">Avísame del anuncio<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        <h2>¡Pikku y yo estamos desarrollando nuestro primer RPG por turnos! <span class="emoji">🎮</span></h2>
+        <p>Todavía no podemos contar mucho, pero aquí te dejamos un primer vistazo al juego.</p>
+        <p>Déjanos tu correo y te avisaremos en cuanto haya novedades.</p>
+        <button class="boton" type="button" id="ir-correo">Quiero recibir novedades<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="comunidad" aria-label="Comunidad de Teondres en Discord" data-actual="discord">
+    <form method="dialog"><button class="cerrar" aria-label="Cerrar comunidad" autofocus>×</button></form>
+    <div class="panel">
+      <div class="personaje" role="group" aria-label="Galería de comunidad">
+        <button type="button" class="reproduccion" aria-label="Pausar presentación" title="Pausar presentación">
+          <svg aria-hidden="true"><use href="#i-pausa"/></svg><svg aria-hidden="true"><use href="#i-reproducir"/></svg>
+        </button>
+        <div class="retrato" aria-hidden="true">
+          <div class="aura"><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg></div>
+          <div class="pieza"></div>
+          <span class="nombre"></span>
+        </div>
+        <div class="vistas" role="group" aria-label="Elegir una vista y detener el avance automático">
+            <button type="button" data-vista="discord" data-nombre="Teondres" aria-label="Nuestro Discord" title="Teondres" aria-pressed="true">
+              <span class="miniatura" aria-hidden="true"><svg aria-hidden="true"><use href="#i-discord"/></svg><img src="cubo.webp" alt="" width="1024" height="1024"></span><span class="pista" aria-hidden="true"><span></span></span>
+            </button>
+            <button type="button" data-vista="roles" data-nombre="Roles iniciales" aria-label="Para todos y roles iniciales" title="Roles iniciales" aria-pressed="false">
+              <span class="miniatura" aria-hidden="true"><svg aria-hidden="true"><use href="#i-roles"/></svg></span><span class="pista" aria-hidden="true"><span></span></span>
+            </button>
+            <button type="button" data-vista="corona" data-nombre="Exclusivo" aria-label="Canales exclusivos y niveles de Lurkr" title="Exclusivo" aria-pressed="false">
+              <span class="miniatura" aria-hidden="true"><svg aria-hidden="true"><use href="#i-corona"/></svg></span><span class="pista" aria-hidden="true"><span></span></span>
+            </button>
+            <button type="button" data-vista="diamante" data-nombre="VIP" aria-label="Acceso VIP y premios del nivel 20" title="VIP" aria-pressed="false">
+              <span class="miniatura" aria-hidden="true"><svg aria-hidden="true"><use href="#i-diamante"/></svg></span><span class="pista" aria-hidden="true"><span></span></span>
+            </button>
+        </div>
+      </div>
+      <div class="ficha">
+        <p class="etiqueta"><svg aria-hidden="true"><use href="#i-estrella"/></svg>Comunidad</p>
+        <div class="historias" aria-live="off" aria-atomic="true">
+          <section class="historia">
+            <h2>El Discord de Teondres</h2>
+            <p>¿Quieres ver cómo va tomando forma el juego? Ven a charlar con Pikku y conmigo, comparte tus creaciones y apúntate a los concursos.</p>
+            <p>Puedes avanzar <strong>gratis</strong> en las tres secciones del servidor, desde los canales para todos hasta los exclusivos y los VIP.</p>
+          </section>
+          <section class="historia" inert aria-hidden="true">
+            <h2>Para todos</h2>
+            <p>En cuanto entres, podrás chatear, enterarte de novedades exclusivas y participar en los concursos de la comunidad.</p>
+            <p>¿Qué te gusta hacer? Elige tu rol inicial y conoce a gente con tus mismos intereses.</p>
+            <ul class="roles"><li>Dibujante</li><li>Músico</li><li>Programador</li><li>Jugador</li></ul>
+          </section>
+          <section class="historia" inert aria-hidden="true">
+            <h2>Canales exclusivos</h2>
+            <p>Tus mensajes suman puntos con Lurkr. Llegas enseguida a <strong>Pikku Novata</strong> (nivel&nbsp;1). Alcanzar <strong>Pikku Máxima</strong> (nivel&nbsp;100) exige mucha constancia.</p>
+            <p>Al subir de nivel, verás videos anticipados, tráileres y noticias exclusivas. Responde preguntas y vota en encuestas para decidir qué sigue. Al final te esperan sorteos y concursos exclusivos.</p>
+          </section>
+          <section class="historia" inert aria-hidden="true">
+            <h2>Pikku VIP</h2>
+            <p>Entra gratis participando en concursos o ganándolos. También puedes apoyarnos en Patreon o dar un <i>boost</i> al servidor.</p>
+            <p>Verás bocetos y avances, descubrirás el <i>lore</i> y los secretos del juego antes que nadie y tomarás decisiones en talleres VIP.</p>
+            <p class="premios">¡Hay premios para todos los que alcancen <strong>Pikku VIP 20</strong>!</p>
+          </section>
+        </div>
+        <a class="boton" data-red="discord" href="https://discord.gg/TEJxDvQy2Q" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-discord"/></svg>Unirme a Discord<svg aria-hidden="true"><use href="#i-externo"/></svg></a>
       </div>
     </div>
   </dialog>
