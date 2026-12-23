@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Teondres · Nuestro primer RPG por turnos</title>
   <meta name="description" content="Sigue el desarrollo del primer RPG por turnos de Teondres. Descubre el proyecto, únete a la comunidad y recibe el anuncio por correo.">
-  <meta name="theme-color" content="#070d20">
-  <link rel="icon" type="image/webp" href="Cubo.webp">
-  <link rel="preload" as="font" type="font/woff2" href="pixel.woff2" crossorigin>
-  <link rel="stylesheet" href="estilos.css?v=ballena-2">
-  <script defer src="main.js?v=ballena-2"></script>
+  <meta name="theme-color" content="#090d20">
+  <link rel="canonical" href="https://teondres.com/">
+  <link rel="icon" type="image/webp" href="pikku-v1/arte/cubo.webp">
+  <link rel="stylesheet" href="pikku-v1/estilos.css">
+  <script defer src="pikku-v1/main.js"></script>
 </head>
 <body id="inicio">
   <!-- Símbolos compartidos por la cabecera y las publicaciones. -->
@@ -48,7 +48,7 @@
   <header class="cabecera">
     <div class="ancho barra">
       <a class="marca" href="#inicio" aria-label="Teondres, inicio">
-        <img src="Teondres.webp" width="1024" height="400" alt="Teondres">
+        <img src="pikku-v1/arte/teondres.webp" width="1024" height="400" alt="Teondres">
       </a>
       <nav class="menu" aria-label="Principal">
         <a href="#inicio" aria-current="location">Inicio</a>
@@ -56,28 +56,71 @@
         <a href="#comunidad">Comunidad</a>
       </nav>
       <nav class="redes" aria-label="Redes sociales">
-        <a data-red="tiktok" aria-label="TikTok" href="https://www.tiktok.com/@teondres"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
-        <a data-red="youtube" aria-label="YouTube" href="https://www.youtube.com/@Teondres"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
-        <a data-red="discord" aria-label="Discord" href="https://discord.gg/TEJxDvQy2Q"><svg aria-hidden="true"><use href="#i-discord"/></svg></a>
-        <a data-red="instagram" aria-label="Instagram" href="https://www.instagram.com/teondres/"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" data-red="tiktok" aria-label="TikTok" href="https://www.tiktok.com/@teondres"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" data-red="youtube" aria-label="YouTube" href="https://www.youtube.com/@Teondres"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" data-red="discord" aria-label="Discord" href="https://discord.gg/TEJxDvQy2Q"><svg aria-hidden="true"><use href="#i-discord"/></svg></a>
+        <a target="_blank" rel="noopener noreferrer" data-red="instagram" aria-label="Instagram" href="https://www.instagram.com/teondres/"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
       </nav>
     </div>
   </header>
 
   <main id="contenido">
     <section class="hero" aria-labelledby="titulo">
-      <div class="escena">
-        <img class="paisaje" src="ballena.webp" alt="Pikku contempla una enorme ballena que surca el cielo entre ruinas flotantes." width="1983" height="793" fetchpriority="high">
-        <button class="cubo" id="cubo" type="button" aria-label="Hacer saltar al cubo">
-          <img src="Cubo.webp" width="1024" height="1024" alt="">
-        </button>
-      </div>
-
       <div class="ancho bienvenida">
+        <div class="escena">
+          <!-- Fondo geométrico. El dibujo de Pikku y el cubo van en botones independientes. -->
+          <svg class="orbita" viewBox="0 0 680 552" aria-hidden="true">
+            <defs>
+              <linearGradient id="violeta" x1="30%" y1="6%" x2="75%" y2="90%">
+                <stop stop-color="#877efc"/><stop offset=".52" stop-color="#545ae5"/><stop offset="1" stop-color="#2943b4"/>
+              </linearGradient>
+              <pattern id="puntos" width="11" height="11" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="4" r="2.35" fill="#daddff"/>
+              </pattern>
+              <linearGradient id="sombra" x1="25%" y1="25%" x2="90%" y2="90%">
+                <stop offset=".3" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white" stop-opacity=".46"/>
+              </linearGradient>
+              <mask id="difuminar"><rect width="680" height="600" fill="url(#sombra)"/></mask>
+            </defs>
+            <g fill="none">
+              <circle cx="340" cy="322" r="280" stroke="#879af5" stroke-opacity=".3" stroke-width="1.2"/>
+              <circle cx="340" cy="322" r="310" stroke="#95d6ff" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="3 9"/>
+              <circle cx="340" cy="322" r="255" fill="url(#violeta)"/>
+              <circle cx="340" cy="322" r="255" fill="url(#puntos)" mask="url(#difuminar)"/>
+              <path d="M73 288 A269 269 0 0 1 349 53" stroke="#89fbff" stroke-width="4"/>
+              <circle cx="73" cy="288" r="5" fill="#adfcff"/>
+              <circle cx="583" cy="183" r="5" fill="#aba3fc"/>
+              <circle cx="615" cy="374" r="7" stroke="#9da5ff" stroke-width="3"/>
+              <circle cx="47" cy="391" r="5" fill="#84a1ee"/>
+              <path d="M80 113l-12-9 M100 97 84 74 M125 87l-5-15" stroke-width="6" stroke="#aafaff" stroke-linecap="round"/>
+              <path d="M618 247l16 2m-7-9-2 16M109 416l14-2m-8-6 2 14M486 66l14-2m-8-6 2 14" stroke="#87ddfc" stroke-width="2.4"/>
+            </g>
+            <g class="destellos" fill="#64f3f8">
+              <use href="#i-estrella" x="27" y="107" width="23" height="23"/>
+              <use href="#i-estrella" x="12" y="142" width="12" height="12" fill="white"/>
+              <use href="#i-estrella" x="526" y="332" width="29" height="29" fill="white"/>
+              <use href="#i-estrella" x="552" y="369" width="15" height="15"/>
+              <use href="#i-estrella" x="209" y="439" width="17" height="17"/>
+              <use href="#i-estrella" x="170" y="46" width="11" height="11" fill="#ada6ff"/>
+            </g>
+          </svg>
+          <button class="pikku" id="pikku" type="button" title="Cambiar la expresión de Pikku" aria-label="Cambiar la expresión de Pikku">
+            <img id="pose" src="pikku-v1/arte/feliz.webp" alt="Pikku feliz con la mano extendida" width="1080" height="810" fetchpriority="high">
+          </button>
+          <button class="cubo" id="cubo" type="button" aria-label="Hacer saltar al cubo" title="Hacer saltar al cubo">
+            <img src="pikku-v1/arte/cubo.webp" width="1024" height="1024" alt="">
+          </button>
+          <svg class="burbuja" viewBox="0 0 98 94" aria-hidden="true">
+            <path d="M5 22Q5 4 23 4H72Q90 4 90 22V51Q90 70 72 70H43L17 86 21 70Q5 69 5 51Z" fill="#f5f6ff" stroke="#0b1024" stroke-width="5" stroke-linejoin="round"/>
+            <path id="corazon" d="M33 20H45V26H51V20H63V26H69V38H63V44H57V50H51V56H45V50H39V44H33V38H27V26H33Z" fill="#ff433f"/>
+            <text id="emocion" x="48" y="52" text-anchor="middle"></text>
+          </svg>
+          <span id="estado-pikku" class="oculto" role="status"></span>
+        </div>
         <div class="presentacion">
           <p class="etiqueta"><svg aria-hidden="true"><use href="#i-estrella"/></svg>En desarrollo</p>
           <h1 id="titulo">Estamos creando <span>algo especial</span></h1>
-          <p class="bajada">Nuestro primer RPG por&nbsp;turnos está en camino.</p>
+          <p class="bajada">Nuestro primer RPG por&nbsp;turnos <span>está en camino.</span></p>
           <form id="form-correo" class="lista" method="post" novalidate>
             <label class="campo" for="correo">
               <svg aria-hidden="true"><use href="#i-correo"/></svg>
@@ -99,43 +142,61 @@
     </section>
 
     <section class="ancho comunidad" id="comunidad" aria-labelledby="titulo-redes">
-      <h2 id="titulo-redes"><svg aria-hidden="true"><use href="#i-estrella"/></svg>Últimas publicaciones</h2>
+      <h2 id="titulo-redes"><svg aria-hidden="true"><use href="#i-estrella"/></svg>Videos y comunidad</h2>
       <div class="publicaciones">
-        <a class="post" data-red="tiktok" data-card="tiktok" href="https://www.tiktok.com/@teondres">
-          <div class="imagen"><img class="portada" src="bosque.webp" width="787" height="490" alt=""></div>
+        <a class="post" data-red="tiktok" data-card="tiktok" href="https://www.tiktok.com/@teondres" target="_blank" rel="noopener noreferrer">
+          <div class="imagen clips" aria-hidden="true">
+            <span>?</span><span>?</span>
+            <img src="pikku-v1/arte/confundida.webp" alt="" width="1080" height="810">
+          </div>
           <div class="pie-post">
             <svg aria-hidden="true"><use href="#i-tiktok"/></svg>
-            <div><h3>TikTok</h3><p class="post-titulo">Videos de Teondres</p></div>
+            <h3>TikTok</h3><p class="post-titulo">Clips de Teondres</p>
             <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
           </div>
         </a>
-        <a class="post" data-red="youtube" data-card="youtube" href="https://www.youtube.com/@Teondres">
-          <div class="imagen">
-            <img class="portada" src="duelo.webp" width="787" height="490" alt="">
-            <span class="play" aria-hidden="true"></span>
+        <a class="post" data-red="youtube" data-card="youtube" href="https://www.youtube.com/@Teondres" target="_blank" rel="noopener noreferrer">
+          <div class="imagen videos" aria-hidden="true">
+            <svg viewBox="0 0 300 170" preserveAspectRatio="none" fill="none">
+              <path d="m-5 0 62 40M302 17l-60 35M300 119l-47-6M0 155l49-18" stroke="#ffece1" stroke-width="4.6" opacity=".63"/>
+              <path d="m0 24 53 28M21 0l49 28M274 0l-42 32M307 41l-52 28M300 99l-38-3M301 146l-54-19M0 133l47-10M20 174l40-27" stroke="#ffebd6" stroke-width="1.9" opacity=".57"/>
+              <path d="m200 36 10-17m-4 23 19-16m-11 24 16-7" stroke="#fff9e5" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <img src="pikku-v1/arte/molesta.webp" width="1080" height="810" alt="">
           </div>
           <div class="pie-post">
             <svg aria-hidden="true"><use href="#i-youtube"/></svg>
-            <div><h3>YouTube</h3><p class="post-titulo">Ver el canal</p></div>
+            <h3>YouTube</h3><p class="post-titulo">Último video</p>
             <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
           </div>
         </a>
-        <a class="post" data-red="discord" data-card="discord" href="https://discord.gg/TEJxDvQy2Q">
-          <div class="imagen">
-            <img class="portada" src="post-discord.png" width="640" height="398" alt="">
-            <img class="mascota" src="Cubo.webp" width="1024" height="1024" alt="">
+        <a class="post" data-red="discord" data-card="discord" href="https://discord.gg/TEJxDvQy2Q" target="_blank" rel="noopener noreferrer">
+          <div class="imagen discord" aria-hidden="true">
+            <svg viewBox="0 0 300 170">
+              <g fill="none" stroke="white" stroke-width="1.5" opacity=".4">
+                <circle cx="150" cy="87" r="72"/><circle cx="150" cy="87" r="97"/>
+              </g>
+              <use href="#i-estrella" x="48" y="53" width="21" height="21"/>
+              <use href="#i-estrella" x="223" y="98" width="23" height="23"/>
+              <use href="#i-estrella" x="68" y="122" width="11" height="11"/>
+            </svg>
+            <img src="pikku-v1/arte/cubo.webp" width="1024" height="1024" alt="">
           </div>
           <div class="pie-post">
             <svg aria-hidden="true"><use href="#i-discord"/></svg>
-            <div><h3>Discord</h3><p class="post-titulo">Únete a la comunidad</p></div>
+            <h3>Discord</h3><p class="post-titulo">Únete a la comunidad</p>
             <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
           </div>
         </a>
-        <a class="post" data-red="instagram" data-card="instagram" href="https://www.instagram.com/teondres/">
-          <div class="imagen"><img class="portada" src="post-instagram.png" width="640" height="398" alt=""></div>
+        <a class="post" data-red="instagram" data-card="instagram" href="https://www.instagram.com/teondres/" target="_blank" rel="noopener noreferrer">
+          <div class="imagen arte" aria-hidden="true">
+            <span class="sprite izquierda caminando"></span>
+            <span class="sprite frente"></span>
+            <span class="sprite derecha caminando"></span>
+          </div>
           <div class="pie-post">
             <svg aria-hidden="true"><use href="#i-instagram"/></svg>
-            <div><h3>Instagram</h3><p class="post-titulo">Síguenos en Instagram</p></div>
+            <h3>Instagram</h3><p class="post-titulo">Arte y personajes</p>
             <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
           </div>
         </a>
@@ -150,13 +211,30 @@
 
   <dialog id="proyecto" aria-labelledby="titulo-proyecto">
     <form method="dialog"><button class="cerrar" aria-label="Cerrar proyecto" autofocus>×</button></form>
-    <img class="arte-proyecto" src="bosque.webp" alt="Pikku en un sendero del bosque." width="787" height="490">
-    <div class="ficha">
-      <p class="etiqueta"><svg aria-hidden="true"><use href="#i-estrella"/></svg>En desarrollo</p>
-      <h2 id="titulo-proyecto">Nuestro primer RPG</h2>
-      <p>Explora en tiempo real y decide cuándo luchar. Si te acercas a un enemigo por la espalda, puedes pasar sin que te vea.</p>
-      <p>Cuando empieza el combate, cada turno cuenta. Forma un equipo de hasta cuatro personajes y cuida su equilibrio para esquivar ataques y dar golpes críticos.</p>
-      <button class="boton" type="button" id="ir-correo">Avísame del anuncio</button>
+    <div class="panel">
+      <div class="personaje">
+        <div class="retrato">
+          <div class="aura" aria-hidden="true">
+            <svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg>
+            <svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg>
+          </div>
+          <div id="vista" class="sprite frente" role="img" aria-label="Pikku de frente"></div>
+          <span class="nombre">Pikku</span>
+        </div>
+        <div class="vistas" role="group" aria-label="Ver a Pikku desde otra dirección">
+          <button type="button" aria-pressed="true" aria-label="Pikku de frente" title="De frente" data-vista="frente"><span class="sprite frente"></span></button>
+          <button type="button" aria-pressed="false" aria-label="Pikku de perfil hacia la derecha" title="Perfil derecho" data-vista="derecha"><span class="sprite derecha"></span></button>
+          <button type="button" aria-pressed="false" aria-label="Pikku de espaldas" title="De espaldas" data-vista="espalda"><span class="sprite espalda"></span></button>
+          <button type="button" aria-pressed="false" aria-label="Pikku de perfil hacia la izquierda" title="Perfil izquierdo" data-vista="izquierda"><span class="sprite izquierda"></span></button>
+        </div>
+      </div>
+      <div class="ficha">
+        <p class="etiqueta"><svg aria-hidden="true"><use href="#i-estrella"/></svg>En desarrollo</p>
+        <h2 id="titulo-proyecto">Nuestro primer RPG</h2>
+        <p>Explora en tiempo real y decide cuándo luchar. Si te acercas a un enemigo por la espalda, puedes pasar sin que te vea.</p>
+        <p>Cuando empieza el combate, cada turno cuenta. Forma un equipo de hasta cuatro personajes y cuida su equilibrio para esquivar ataques y dar golpes críticos.</p>
+        <button class="boton" type="button" id="ir-correo">Avísame del anuncio<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </div>
     </div>
   </dialog>
 </body>

@@ -28,32 +28,30 @@ function prepararEnlaces() {
   contacto.querySelector("span").textContent = CONFIG.correo;
 }
 
-// Conserva la portada ilustrada mientras se carga la miniatura más reciente.
+// Solo se actualiza el destino de los dos videos. El arte siempre es local.
 function actualizarTarjeta(tarjeta, datos) {
-  if (!datos || tarjeta.hidden) return;
-  if (typeof datos.enlace === "string" && /^https:\/\//i.test(datos.enlace)) {
-    tarjeta.href = datos.enlace;
-  }
-  const titulo = typeof datos.titulo === "string" ? datos.titulo.trim() : "";
-  if (titulo && (datos.enlace || titulo !== "Último video")) {
-    tarjeta.querySelector(".post-titulo").textContent = titulo;
-    tarjeta.title = titulo;
-  }
-  const portada = tarjeta.querySelector(".portada");
-  // Las portadas fijas están junto a index.html. Los videos de GitHub Actions
-  // siguen usando img/ultimos/ y conservan el identificador de cada video.
-  const ruta = typeof datos.imagen === "string"
-    ? datos.imagen.replace(/^img\/(?=post-(discord|instagram)\.png(?:[?#]|$))/, "")
-    : "";
-  if (!ruta || typeof ruta !== "string" || ruta === portada.getAttribute("src")) return;
-  if (!/^(?:img\/|https:\/\/)/i.test(ruta)) return;
-  const nueva = new Image();
-  nueva.onload = () => {
-    portada.src = ruta;
-    const mascota = tarjeta.querySelector(".mascota");
-    if (mascota) mascota.hidden = true;
+  const red = tarjeta.dataset.card;
+  if (tarjeta.hidden || !datos || typeof datos.enlace !== "string") return;
+  const dominios = {
+    youtube: ["youtube.com", "youtu.be"],
+    tiktok: ["tiktok.com"]
   };
-  nueva.src = ruta;
+  if (!dominios[red]) return;
+  let url;
+  try {
+    url = new URL(datos.enlace);
+  } catch {
+    return;
+  }
+  if (url.protocol !== "https:" || url.username || url.password ||
+      !dominios[red].some(d => url.hostname === d || url.hostname.endsWith("." + d))) return;
+  tarjeta.href = url.href;
+  const titulo = typeof datos.titulo === "string" ? datos.titulo.trim() : "";
+  if (titulo) {
+    tarjeta.title = titulo;
+    tarjeta.setAttribute("aria-label", tarjeta.querySelector("h3").textContent + " · " +
+      tarjeta.querySelector(".post-titulo").textContent + " · " + titulo);
+  }
 }
 
 async function cargarPublicaciones() {
@@ -210,4 +208,60 @@ function prepararFormulario() {
 prepararEnlaces();
 prepararNavegacion();
 prepararFormulario();
+prepararPikku();
+prepararVistas();
 cargarPublicaciones().then(mostrarConectados);
+
+// Cada pose corresponde a un dibujo completo del autor. Se conserva el centro de la cara.
+function prepararPikku() {
+  const boton = document.getElementById("pikku");
+  const foto = document.getElementById("pose");
+  const icono = document.getElementById("emocion");
+  const corazon = document.getElementById("corazon");
+  const estado = document.getElementById("estado-pikku");
+  const carpeta = new URL(".", foto.src);
+  const poses = [
+    ["feliz", ""], ["confundida", "?"], ["molesta", "!"],
+    ["disgustada", "…"], ["triste", ":("], ["relajada", ""]
+  ];
+  let elegida = 0;
+  boton.addEventListener("click", async () => {
+    elegida = (elegida + 1) % poses.length;
+    const turno = elegida;
+    const [nombre, signo] = poses[turno];
+    const siguiente = new Image();
+    siguiente.src = new URL(nombre + ".webp", carpeta).href;
+    try {
+      await siguiente.decode();
+    } catch {
+      return; // Una descarga incompleta no sustituye al dibujo visible.
+    }
+    if (turno !== elegida) return;
+    foto.src = siguiente.src;
+    foto.alt = "Pikku " + nombre;
+    boton.classList.toggle("molesta", nombre === "molesta");
+    icono.textContent = signo;
+    corazon.style.display = signo ? "none" : "";
+    estado.textContent = foto.alt;
+  });
+}
+
+function prepararVistas() {
+  const vista = document.getElementById("vista");
+  const botones = Array.from(document.querySelectorAll("[data-vista]"));
+  botones.forEach((boton, indice) => {
+    boton.addEventListener("click", () => {
+      for (const b of botones) b.setAttribute("aria-pressed", String(b === boton));
+      vista.className = "sprite " + boton.dataset.vista;
+      vista.setAttribute("aria-label", boton.getAttribute("aria-label"));
+    });
+    boton.addEventListener("keydown", evento => {
+      const desplazamiento = {ArrowLeft: -1, ArrowRight: 1}[evento.key];
+      if (!desplazamiento) return;
+      evento.preventDefault();
+      const siguiente = botones[(indice + desplazamiento + botones.length) % botones.length];
+      siguiente.focus();
+      siguiente.click();
+    });
+  });
+}
