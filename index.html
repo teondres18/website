@@ -1,135 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teondres</title>
-  <meta name="description" content="Teondres: estamos creando algo especial.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <title>Teondres · Nuestro primer RPG por turnos</title>
+  <meta name="description" content="Sigue el desarrollo del primer RPG por turnos de Teondres. Descubre el proyecto, únete a la comunidad y recibe el anuncio por correo.">
+  <meta name="theme-color" content="#070d20">
+  <link rel="icon" type="image/webp" href="img/Cubo.webp">
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/pixel.woff2" crossorigin>
   <link rel="stylesheet" href="css/estilos.css">
+  <script defer src="js/main.js"></script>
 </head>
-<body>
+<body id="inicio">
+  <!-- Símbolos compartidos por la cabecera y las publicaciones. -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" class="simbolos">
+    <symbol id="i-tiktok" viewBox="0 0 24 24">
+      <path d="M16.44 1.5c.3 2.95 1.99 4.8 5.09 5.12v3.73a9.4 9.4 0 0 1-5.09-1.59v7.02a6.82 6.82 0 1 1-6.81-6.83q.68 0 1.24.11v3.88a3.04 3.04 0 1 0 1.79 2.78V1.5z"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" d="M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 3.9 12 3.9 12 3.9s-7.5 0-9.4.5A3 3 0 0 0 .5 6.5C0 8.4 0 12 0 12s0 3.6.5 5.5a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.5.5-5.5s0-3.6-.5-5.5ZM9.55 15.55v-7.1L15.8 12Z"/>
+    </symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" d="M20.32 4.37a19.79 19.79 0 0 0-4.89-1.51c-.21.37-.46.87-.63 1.26a18.3 18.3 0 0 0-5.59 0 13.2 13.2 0 0 0-.64-1.26A19.7 19.7 0 0 0 3.68 4.4C.59 9-.25 13.48.16 17.91a19.75 19.75 0 0 0 6 3.02c.49-.66.92-1.36 1.29-2.1a13.3 13.3 0 0 1-2.02-.96l.49-.38a14.13 14.13 0 0 0 12.14 0l.51.38c-.65.39-1.33.7-2.04.96.37.74.81 1.44 1.29 2.1a19.69 19.69 0 0 0 6-3.02c.49-5.14-.83-9.58-3.5-13.54ZM6 12.85a2.13 2.4 0 1 0 4.26 0 2.13 2.4 0 1 0-4.26 0Zm7.74 0a2.13 2.4 0 1 0 4.26 0 2.13 2.4 0 1 0-4.26 0Z"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.15">
+        <rect x="2.15" y="2.15" width="19.7" height="19.7" rx="5.7"/><circle cx="12" cy="12" r="4.65"/>
+      </g><circle cx="18" cy="6.1" r="1.3"/>
+    </symbol>
+    <symbol id="i-correo" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+        <rect x="1.8" y="4.4" width="20.4" height="15.2" rx="1.3"/><path d="m2.6 5.4 9.4 7.1 9.4-7.1"/>
+      </g>
+    </symbol>
+    <symbol id="i-estrella" viewBox="0 0 28 28">
+      <path d="M14 0c2.9 0 1.2 9.3 6.7 11.1L28 14c0 2.1-8.6 1.5-10.6 5.5C15.8 22.8 15 28 14 28s-1.8-5.2-3.4-8.5C8.6 15.5 0 16.1 0 14l7.3-2.9C12.8 9.3 11.1 0 14 0"/>
+    </symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
 
-  <main>
-
-    <!-- ============ LOGO ============ -->
-    <!-- Imagen: img/Teondres.png -->
-    <header>
-      <img class="slot slot-logo" src="img/Teondres.png" alt="Teondres" width="1024" height="400"
-           onerror="this.onerror=null;this.src='img/blanco.svg'">
-    </header>
-
-    <!-- ============ PIKKU + FRASE + CUBO ============ -->
-    <section class="hero">
-      <!-- Imagen: img/pikku.png -->
-      <img class="slot slot-personaje" id="pikku" src="img/pikku.png" alt="Pikku"
-           onerror="this.onerror=null;this.src='img/blanco.svg'">
-
-      <h1>Estamos creando algo especial</h1>
-
-      <!-- Imagen: img/Cubo.png -->
-      <img class="slot slot-personaje" src="img/Cubo.png" alt="El cubo"
-           onerror="this.onerror=null;this.src='img/blanco.svg'">
-    </section>
-
-    <!-- ============ REDES ============ -->
-    <nav class="redes" aria-label="Redes sociales">
-      <a class="boton-red" data-red="tiktok" aria-label="TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.3 1.7 3.9 3.9 4.1v3.1a7.2 7.2 0 0 1-3.8-1.2v6.2a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.2a2.8 2.8 0 1 0 1.9 2.6V3h3z"/></svg>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="ancho barra">
+      <a class="marca" href="#inicio" aria-label="Teondres, inicio">
+        <img src="img/Teondres.webp" width="1024" height="400" alt="Teondres">
       </a>
-      <a class="boton-red" data-red="youtube" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>
-      </a>
-      <a class="boton-red" data-red="discord" aria-label="Discord">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 6c2-1.2 4-1.8 4-1.8l.4.8c1.2-.2 2-.2 3.2 0l.4-.8s2 .6 4 1.8c2 3 2.8 6.3 2.5 9.8-1.6 1.2-3.2 1.9-4.6 2.3l-.9-1.5c.5-.2 1-.4 1.4-.7l-.3-.3c-2.6 1.2-5.4 1.2-8 0l-.3.3c.4.3.9.5 1.4.7l-.9 1.5c-1.4-.4-3-1.1-4.6-2.3C2.2 12.3 3 9 5 6zM9 10.7a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm6 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>
-      </a>
-      <a class="boton-red" data-red="instagram" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
-      </a>
-    </nav>
+      <nav class="menu" aria-label="Principal">
+        <a href="#inicio" aria-current="location">Inicio</a>
+        <button type="button" id="ver-proyecto" aria-haspopup="dialog" aria-controls="proyecto">Proyecto</button>
+        <a href="#comunidad">Comunidad</a>
+      </nav>
+      <nav class="redes" aria-label="Redes sociales">
+        <a data-red="tiktok" aria-label="TikTok" href="https://www.tiktok.com/@teondres"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+        <a data-red="youtube" aria-label="YouTube" href="https://www.youtube.com/@Teondres"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
+        <a data-red="discord" aria-label="Discord" href="https://discord.gg/TEJxDvQy2Q"><svg aria-hidden="true"><use href="#i-discord"/></svg></a>
+        <a data-red="instagram" aria-label="Instagram" href="https://www.instagram.com/teondres/"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- ============ PRÓXIMAMENTE ============ -->
-    <!-- Imagen: img/silueta.png -->
-    <section class="proximamente">
-      <img class="slot slot-silueta" src="img/silueta.png" alt="Silueta misteriosa"
-           onerror="this.onerror=null;this.src='img/blanco.svg'">
-      <div class="proximamente-texto">
-        <span class="etiqueta">Próximamente</span>
-        <p>Nuestro primer RPG por turnos en desarrollo.</p>
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="escena">
+        <img class="paisaje" src="img/ballena.webp" alt="Pikku contempla una enorme ballena que surca el cielo entre ruinas flotantes." width="1983" height="793" fetchpriority="high">
+        <button class="cubo" id="cubo" type="button" aria-label="Hacer saltar al cubo">
+          <img src="img/Cubo.webp" width="1024" height="1024" alt="">
+        </button>
       </div>
-    </section>
 
-    <!-- ============ CORREO ============ -->
-    <section>
-      <form class="lista" id="form-correo" novalidate>
-        <label class="oculto" for="correo">Tu correo electrónico</label>
-        <input type="email" id="correo" name="fields[email]" placeholder="Tu correo electrónico..." autocomplete="email" required>
-
-        <!-- Campo trampa: las personas no lo ven, los robots sí lo llenan -->
-        <div class="oculto" aria-hidden="true">
-          <label for="sitio_web">No llenes este campo</label>
-          <input type="text" id="sitio_web" tabindex="-1" autocomplete="off">
+      <div class="ancho bienvenida">
+        <div class="presentacion">
+          <p class="etiqueta"><svg aria-hidden="true"><use href="#i-estrella"/></svg>En desarrollo</p>
+          <h1 id="titulo">Estamos creando <span>algo especial</span></h1>
+          <p class="bajada">Nuestro primer RPG por&nbsp;turnos está en camino.</p>
+          <form id="form-correo" class="lista" method="post" novalidate>
+            <label class="campo" for="correo">
+              <svg aria-hidden="true"><use href="#i-correo"/></svg>
+              <span class="oculto">Tu correo electrónico</span>
+              <input type="email" id="correo" name="fields[email]" placeholder="Tu correo electrónico" autocomplete="email" required maxlength="254" aria-describedby="mensaje-form">
+            </label>
+            <div class="oculto" aria-hidden="true">
+              <label for="sitio_web">Deja este campo vacío</label>
+              <input type="text" id="sitio_web" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="ml-submit" value="1">
+            <input type="hidden" name="anticsrf" value="true">
+            <button type="submit" class="boton" disabled>Avísame<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+          </form>
+          <p class="nota" id="mensaje-form" role="status" aria-live="polite">Sin spam. Solo noticias importantes.</p>
+          <noscript>Activa JavaScript para apuntarte a la lista de correo.</noscript>
         </div>
-
-        <!-- Campos que pide MailerLite -->
-        <input type="hidden" name="ml-submit" value="1">
-        <input type="hidden" name="anticsrf" value="true">
-
-        <button type="submit">Avísame cuando lo anuncien</button>
-      </form>
-      <!-- Aquí se envía el formulario sin recargar la página -->
-      <iframe name="ml-destino" id="ml-destino" title="Envío del formulario" hidden></iframe>
-      <p class="nota" id="mensaje-form" aria-live="polite">Sin spam. Solo noticias importantes.</p>
-    </section>
-
-    <!-- ============ ÚLTIMAS PUBLICACIONES ============ -->
-    <!-- Las 4 tarjetas son iguales. Título, portada y enlace de YouTube y TikTok los
-         actualiza solo data/publicaciones.json (lo escribe un proceso automático de GitHub). -->
-    <section>
-      <h2 class="titulo-linea">Últimas publicaciones</h2>
-
-      <div class="publicaciones">
-
-        <a class="post" data-red="tiktok" data-card="tiktok">
-          <img class="portada" src="img/ultimos/tiktok.jpg" alt=""
-               onerror="this.onerror=null;this.src='img/blanco.svg'">
-          <span class="post-red">TikTok</span>
-          <span class="post-titulo">Último video</span>
-        </a>
-
-        <a class="post" data-red="youtube" data-card="youtube">
-          <img class="portada" src="img/ultimos/youtube.jpg" alt=""
-               onerror="this.onerror=null;this.src='img/blanco.svg'">
-          <span class="post-red">YouTube</span>
-          <span class="post-titulo">Último video</span>
-        </a>
-
-        <a class="post" data-red="discord" data-card="discord">
-          <img class="portada" src="img/post-discord.png" alt=""
-               onerror="this.onerror=null;this.src='img/blanco.svg'">
-          <span class="post-red">Discord</span>
-          <span class="post-titulo">Únete a la comunidad</span>
-        </a>
-
-        <a class="post" data-red="instagram" data-card="instagram">
-          <img class="portada" src="img/post-instagram.png" alt=""
-               onerror="this.onerror=null;this.src='img/blanco.svg'">
-          <span class="post-red">Instagram</span>
-          <span class="post-titulo">Síguenos en Instagram</span>
-        </a>
-
       </div>
     </section>
 
+    <section class="ancho comunidad" id="comunidad" aria-labelledby="titulo-redes">
+      <h2 id="titulo-redes"><svg aria-hidden="true"><use href="#i-estrella"/></svg>Últimas publicaciones</h2>
+      <div class="publicaciones">
+        <a class="post" data-red="tiktok" data-card="tiktok" href="https://www.tiktok.com/@teondres">
+          <div class="imagen"><img class="portada" src="img/bosque.webp" width="787" height="490" alt=""></div>
+          <div class="pie-post">
+            <svg aria-hidden="true"><use href="#i-tiktok"/></svg>
+            <div><h3>TikTok</h3><p class="post-titulo">Videos de Teondres</p></div>
+            <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
+          </div>
+        </a>
+        <a class="post" data-red="youtube" data-card="youtube" href="https://www.youtube.com/@Teondres">
+          <div class="imagen">
+            <img class="portada" src="img/duelo.webp" width="787" height="490" alt="">
+            <span class="play" aria-hidden="true"></span>
+          </div>
+          <div class="pie-post">
+            <svg aria-hidden="true"><use href="#i-youtube"/></svg>
+            <div><h3>YouTube</h3><p class="post-titulo">Ver el canal</p></div>
+            <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
+          </div>
+        </a>
+        <a class="post" data-red="discord" data-card="discord" href="https://discord.gg/TEJxDvQy2Q">
+          <div class="imagen">
+            <img class="portada" src="img/post-discord.png" width="640" height="398" alt="">
+            <img class="mascota" src="img/Cubo.webp" width="1024" height="1024" alt="">
+          </div>
+          <div class="pie-post">
+            <svg aria-hidden="true"><use href="#i-discord"/></svg>
+            <div><h3>Discord</h3><p class="post-titulo">Únete a la comunidad</p></div>
+            <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
+          </div>
+        </a>
+        <a class="post" data-red="instagram" data-card="instagram" href="https://www.instagram.com/teondres/">
+          <div class="imagen"><img class="portada" src="img/post-instagram.png" width="640" height="398" alt=""></div>
+          <div class="pie-post">
+            <svg aria-hidden="true"><use href="#i-instagram"/></svg>
+            <div><h3>Instagram</h3><p class="post-titulo">Síguenos en Instagram</p></div>
+            <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
+          </div>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    © Teondres &nbsp;|&nbsp; <a data-correo></a>
+  <footer class="ancho pie">
+    <span>© Teondres</span>
+    <a data-correo href="mailto:teondres18@gmail.com"><svg aria-hidden="true"><use href="#i-correo"/></svg><span>teondres18@gmail.com</span></a>
   </footer>
 
-  <script src="js/main.js"></script>
+  <dialog id="proyecto" aria-labelledby="titulo-proyecto">
+    <form method="dialog"><button class="cerrar" aria-label="Cerrar proyecto" autofocus>×</button></form>
+    <img class="arte-proyecto" src="img/bosque.webp" alt="Pikku en un sendero del bosque." width="787" height="490">
+    <div class="ficha">
+      <p class="etiqueta"><svg aria-hidden="true"><use href="#i-estrella"/></svg>En desarrollo</p>
+      <h2 id="titulo-proyecto">Nuestro primer RPG</h2>
+      <p>Explora en tiempo real y decide cuándo luchar. Si te acercas a un enemigo por la espalda, puedes pasar sin que te vea.</p>
+      <p>Cuando empieza el combate, cada turno cuenta. Forma un equipo de hasta cuatro personajes y cuida su equilibrio para esquivar ataques y dar golpes críticos.</p>
+      <button class="boton" type="button" id="ir-correo">Avísame del anuncio</button>
+    </div>
+  </dialog>
 </body>
 </html>
