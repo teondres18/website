@@ -40,7 +40,11 @@ function actualizarTarjeta(tarjeta, datos) {
     tarjeta.title = titulo;
   }
   const portada = tarjeta.querySelector(".portada");
-  const ruta = datos.imagen;
+  // Las portadas fijas están junto a index.html. Los videos de GitHub Actions
+  // siguen usando img/ultimos/ y conservan el identificador de cada video.
+  const ruta = typeof datos.imagen === "string"
+    ? datos.imagen.replace(/^img\/(?=post-(discord|instagram)\.png(?:[?#]|$))/, "")
+    : "";
   if (!ruta || typeof ruta !== "string" || ruta === portada.getAttribute("src")) return;
   if (!/^(?:img\/|https:\/\/)/i.test(ruta)) return;
   const nueva = new Image();
