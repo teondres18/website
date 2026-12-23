@@ -1,19 +1,19 @@
 /* Fuentes locales para que el diseño se mantenga al abrir index.html. */
 @font-face {
   font-family: "Pixelify Sans";
-  src: url("fuentes/pixel.woff2") format("woff2");
+  src: url("pixel.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: Nunito;
-  src: url("fuentes/Nunito_400Regular.woff2") format("woff2");
+  src: url("Nunito_400Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Nunito;
-  src: url("fuentes/Nunito_700Bold.woff2") format("woff2");
+  src: url("Nunito_700Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -324,7 +324,7 @@ input::placeholder { opacity: 1; color: var(--suave); }
 .sprite {
   display: block;
   aspect-ratio: 1;
-  background: url("arte/sprites.webp") no-repeat 0 0/600% 400%;
+  background: url("sprites.webp") no-repeat 0 0/600% 400%;
 }
 .derecha { background-position-y: 100%; }
 .espalda { background-position-y: 33.333333%; }
