@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Busca el último video de YouTube y de TikTok y actualiza data/publicaciones.json.
 
-Lo ejecuta GitHub automáticamente (ver .github/workflows). Si algo falla, no toca
-lo que ya estaba guardado y el proceso termina sin error.
+Lo ejecuta GitHub automáticamente. Si el canal no responde, conserva
+los datos previos. Si falta la portada de un video nuevo, guarda su enlace sin imagen.
 """
 import json
 import pathlib
@@ -40,6 +40,8 @@ def guardar_imagen(urls, nombre):
         except Exception as error:
             print("  no se pudo bajar", url, "->", error)
             continue
+        if nombre == "youtube.jpg" and not datos.startswith(b"\xff\xd8\xff"):
+            continue
         if len(datos) > 2000:
             (CARPETA_IMG / nombre).write_bytes(datos)
             return True
@@ -61,18 +63,29 @@ def actualizar_youtube(datos):
     feed = descargar("https://www.youtube.com/feeds/videos.xml?channel_id=" + YOUTUBE_CANAL)
     video = leer_feed_youtube(feed)
     if not video:
+        datos["youtube"] = {"titulo": "", "imagen": "", "enlace": ""}
         print("YouTube: el canal no tiene videos")
         return
-    base = "https://i.ytimg.com/vi/" + video["id"]
+    identificador = video["id"]
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", identificador):
+        raise ValueError("El identificador de YouTube no es válido")
+    base = "https://i.ytimg.com/vi/" + identificador
+    ruta = "img/ultimos/youtube.jpg?v=" + identificador
+    anterior = datos.get("youtube") or {}
+    # Si la portada nueva falla, nunca reutilizar la de un video distinto.
+    datos["youtube"] = {
+        "titulo": video["titulo"],
+        "imagen": "",
+        "enlace": "https://www.youtube.com/watch?v=" + identificador,
+    }
     if guardar_imagen([base + "/maxresdefault.jpg", base + "/mqdefault.jpg"], "youtube.jpg"):
-        datos["youtube"] = {
-            "titulo": video["titulo"],
-            "imagen": "img/ultimos/youtube.jpg?v=" + video["id"],
-            "enlace": "https://www.youtube.com/watch?v=" + video["id"],
-        }
+        datos["youtube"]["imagen"] = ruta
         print("YouTube: listo ->", video["titulo"])
+    elif anterior.get("imagen") == ruta and (CARPETA_IMG / "youtube.jpg").is_file():
+        datos["youtube"]["imagen"] = ruta
+        print("YouTube: se conserva la portada del mismo video")
     else:
-        print("YouTube: no se pudo bajar la portada")
+        print("YouTube: se usará Pikku hasta que se pueda descargar la portada")
 
 
 # ---------------- TikTok ----------------
