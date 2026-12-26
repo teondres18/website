@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#090d20">
   <link rel="canonical" href="https://teondres.com/">
   <link rel="icon" type="image/webp" href="cubo.webp">
-  <link rel="stylesheet" href="teondres-v2.css">
-  <script defer src="teondres-v2.js"></script>
+  <link rel="stylesheet" href="teondres-v3.css">
+  <script defer src="teondres-v3.js"></script>
 </head>
 <body id="inicio">
   <!-- Símbolos compartidos por la cabecera y las publicaciones. -->
@@ -97,11 +97,11 @@
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <header class="cabecera">
     <div class="ancho barra">
-      <a class="marca" href="#inicio" aria-label="Teondres, inicio">
+      <a class="marca" href="/" aria-label="Teondres, inicio">
         <img src="teondres.webp" width="1024" height="400" alt="Teondres">
       </a>
       <nav class="menu" aria-label="Principal">
-        <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="/" aria-current="location">Inicio</a>
         <button type="button" id="ver-proyecto" aria-haspopup="dialog" aria-controls="proyecto">Proyecto</button>
         <button type="button" id="ver-comunidad" aria-haspopup="dialog" aria-controls="comunidad">Comunidad</button>
       </nav>
@@ -114,7 +114,7 @@
     </div>
   </header>
 
-  <main id="contenido">
+  <main id="contenido" tabindex="-1">
     <section class="hero" aria-labelledby="titulo">
       <div class="ancho bienvenida">
         <div class="escena">
@@ -201,7 +201,7 @@
           </div>
           <div class="pie-post">
             <svg aria-hidden="true"><use href="#i-tiktok"/></svg>
-            <h3>TikTok</h3><p class="post-titulo">Clips de Teondres</p>
+            <h3>TikTok</h3><p class="post-titulo">Así hacemos el juego</p>
             <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
           </div>
         </a>
@@ -216,7 +216,7 @@
           </div>
           <div class="pie-post">
             <svg aria-hidden="true"><use href="#i-youtube"/></svg>
-            <h3>YouTube</h3><p class="post-titulo">Último video</p>
+            <h3>YouTube</h3><p class="post-titulo">Gameplays y aventuras</p>
             <svg class="externo" aria-hidden="true"><use href="#i-externo"/></svg>
           </div>
         </a>
@@ -262,36 +262,33 @@
   <dialog id="proyecto" aria-label="Proyecto de Teondres" data-actual="pikku">
     <form method="dialog"><button class="cerrar" aria-label="Cerrar proyecto" autofocus>×</button></form>
     <div class="panel">
-      <div class="personaje" role="group" aria-label="Galería de proyecto">
-        <button type="button" class="reproduccion" aria-label="Pausar presentación" title="Pausar presentación">
-          <svg aria-hidden="true"><use href="#i-pausa"/></svg><svg aria-hidden="true"><use href="#i-reproducir"/></svg>
-        </button>
+      <div class="personaje" role="img" aria-label="Pikku de frente con su traje de aventura">
         <div class="retrato" aria-hidden="true">
           <div class="aura"><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg></div>
-          <div class="pieza"></div>
-          <span class="nombre"></span>
-        </div>
-        <div class="vistas" role="group" aria-label="Elegir una vista y detener el avance automático">
-            <button type="button" data-vista="pikku" data-nombre="Pikku" aria-label="Pikku con su traje de aventura" title="Pikku" aria-pressed="true">
-              <span class="miniatura" aria-hidden="true"><span class="sprite frente"></span></span><span class="pista" aria-hidden="true"><span></span></span>
-            </button>
-            <button type="button" data-vista="arbol" data-nombre="Árbol" aria-label="Árbol de hojas doradas" title="Árbol" aria-pressed="false">
-              <span class="miniatura" aria-hidden="true"><img src="arbol.webp" width="410" height="409" alt=""></span><span class="pista" aria-hidden="true"><span></span></span>
-            </button>
-            <button type="button" data-vista="sendero" data-nombre="En el juego" aria-label="Pikku en el sendero, captura del prototipo en Unity" title="En el juego" aria-pressed="false">
-              <span class="miniatura" aria-hidden="true"><img src="sendero.webp" width="1338" height="669" alt=""></span><span class="pista" aria-hidden="true"><span></span></span>
-            </button>
-            <button type="button" data-vista="rocas" data-nombre="Rocas" aria-label="Rocas del escenario" title="Rocas" aria-pressed="false">
-              <span class="miniatura" aria-hidden="true"><img src="rocas.webp" width="200" height="200" alt=""></span><span class="pista" aria-hidden="true"><span></span></span>
-            </button>
+          <div class="pieza"><span class="sprite frente"></span></div>
+          <span class="nombre">Pikku</span>
         </div>
       </div>
       <div class="ficha">
         <p class="etiqueta"><svg aria-hidden="true"><use href="#i-estrella"/></svg>En desarrollo</p>
         <h2>¡Pikku y yo estamos desarrollando nuestro primer RPG por turnos! <span class="emoji">🎮</span></h2>
-        <p>Todavía no podemos contar mucho, pero aquí te dejamos un primer vistazo al juego.</p>
+        <p>Todavía no podemos contar mucho sobre el juego.</p>
         <p>Déjanos tu correo y te avisaremos en cuanto haya novedades.</p>
-        <button class="boton" type="button" id="ir-correo">Quiero recibir novedades<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        <form id="form-proyecto" class="lista" method="post" novalidate>
+          <label class="campo" for="correo-proyecto">
+            <svg aria-hidden="true"><use href="#i-correo"/></svg>
+            <span class="oculto">Tu correo electrónico</span>
+            <input type="email" id="correo-proyecto" name="fields[email]" placeholder="Tu correo electrónico" autocomplete="email" required maxlength="254" aria-describedby="mensaje-proyecto">
+          </label>
+          <div class="oculto" aria-hidden="true">
+            <label for="sitio_web_proyecto">Deja este campo vacío</label>
+            <input type="text" id="sitio_web_proyecto" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="ml-submit" value="1">
+          <input type="hidden" name="anticsrf" value="true">
+          <button type="submit" class="boton" disabled>Avísame<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </form>
+        <p class="nota" id="mensaje-proyecto" role="status" aria-live="polite">Sin spam. Solo noticias importantes.</p>
       </div>
     </div>
   </dialog>
@@ -314,10 +311,10 @@
             <button type="button" data-vista="roles" data-nombre="Roles iniciales" aria-label="Para todos y roles iniciales" title="Roles iniciales" aria-pressed="false">
               <span class="miniatura" aria-hidden="true"><svg aria-hidden="true"><use href="#i-roles"/></svg></span><span class="pista" aria-hidden="true"><span></span></span>
             </button>
-            <button type="button" data-vista="corona" data-nombre="Exclusivo" aria-label="Canales exclusivos y niveles de Lurkr" title="Exclusivo" aria-pressed="false">
+            <button type="button" data-vista="corona" data-nombre="Exclusivo" aria-label="Canales exclusivos y puntos" title="Exclusivo" aria-pressed="false">
               <span class="miniatura" aria-hidden="true"><svg aria-hidden="true"><use href="#i-corona"/></svg></span><span class="pista" aria-hidden="true"><span></span></span>
             </button>
-            <button type="button" data-vista="diamante" data-nombre="VIP" aria-label="Acceso VIP y premios del nivel 20" title="VIP" aria-pressed="false">
+            <button type="button" data-vista="diamante" data-nombre="VIP" aria-label="Pikku VIP y regalo del nivel 20" title="VIP" aria-pressed="false">
               <span class="miniatura" aria-hidden="true"><svg aria-hidden="true"><use href="#i-diamante"/></svg></span><span class="pista" aria-hidden="true"><span></span></span>
             </button>
         </div>
@@ -326,26 +323,33 @@
         <p class="etiqueta"><svg aria-hidden="true"><use href="#i-estrella"/></svg>Comunidad</p>
         <div class="historias" aria-live="off" aria-atomic="true">
           <section class="historia">
-            <h2>El Discord de Teondres</h2>
-            <p>¿Quieres ver cómo va tomando forma el juego? Ven a charlar con Pikku y conmigo, comparte tus creaciones y apúntate a los concursos.</p>
-            <p>Puedes avanzar <strong>gratis</strong> en las tres secciones del servidor, desde los canales para todos hasta los exclusivos y los VIP.</p>
+            <h2>¡Forma parte de nuestra comunidad!</h2>
+            <p>Únete a nuestro Discord y charla con Pikku y conmigo, comparte tus creaciones y apúntate a los concursos.</p>
+            <p>Puedes avanzar <strong>gratis</strong> en las tres secciones del servidor, incluidos los canales exclusivos y VIP.</p>
           </section>
           <section class="historia" inert aria-hidden="true">
             <h2>Para todos</h2>
-            <p>En cuanto entres, podrás chatear, enterarte de novedades exclusivas y participar en los concursos de la comunidad.</p>
+            <p>En cuanto entres, podrás chatear, enterarte de novedades y participar en los concursos de la comunidad.</p>
             <p>¿Qué te gusta hacer? Elige tu rol inicial y conoce a gente con tus mismos intereses.</p>
             <ul class="roles"><li>Dibujante</li><li>Músico</li><li>Programador</li><li>Jugador</li></ul>
           </section>
           <section class="historia" inert aria-hidden="true">
             <h2>Canales exclusivos</h2>
-            <p>Tus mensajes suman puntos con Lurkr. Llegas enseguida a <strong>Pikku Novata</strong> (nivel&nbsp;1). Alcanzar <strong>Pikku Máxima</strong> (nivel&nbsp;100) exige mucha constancia.</p>
-            <p>Al subir de nivel, verás videos anticipados, tráileres y noticias exclusivas. Responde preguntas y vota en encuestas para decidir qué sigue. Al final te esperan sorteos y concursos exclusivos.</p>
+            <p class="puntos"><strong>¡Tus mensajes suman puntos!</strong></p>
+            <p>Ganas puntos exclusivos en todos los canales, sin importar el tipo de mensaje que envíes.</p>
+            <p>Al subir de nivel, verás videos anticipados, tráileres y noticias exclusivas. Además, podrás responder preguntas y votar en encuestas para tomar decisiones sobre nuestro videojuego. Al final te esperan sorteos y concursos exclusivos.</p>
           </section>
           <section class="historia" inert aria-hidden="true">
             <h2>Pikku VIP</h2>
-            <p>Entra gratis participando en concursos o ganándolos. También puedes apoyarnos en Patreon o dar un <i>boost</i> al servidor.</p>
-            <p>Verás bocetos y avances, descubrirás el <i>lore</i> y los secretos del juego antes que nadie y tomarás decisiones en talleres VIP.</p>
-            <p class="premios">¡Hay premios para todos los que alcancen <strong>Pikku VIP 20</strong>!</p>
+            <p>Gana puntos <strong>gratis</strong> participando en concursos o ganándolos. También puedes apoyarnos en Patreon o dar un <i>boost</i> al servidor para subir de nivel más rápido.</p>
+            <p>Verás bocetos y avances, descubrirás el <i>lore</i> y los secretos del juego antes que nadie y tomarás decisiones únicas en talleres VIP.</p>
+            <p class="premios">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M3 3h2V1h4v2h2V1h4v2h2v3h2v5h-1v8H2v-8H1V6h2ZM5 3v3h4V5H7V3Zm10 0h-2v2h-2v1h4Z"/>
+                <path fill="#112548" d="M9 6h2v13H9ZM2 10h16v1H2Z"/>
+              </svg>
+              <strong>¡Regalaremos nuestro juego a todos los que alcancen el nivel <span>Pikku VIP 20</span>!</strong>
+            </p>
           </section>
         </div>
         <a class="boton" data-red="discord" href="https://discord.gg/TEJxDvQy2Q" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-discord"/></svg>Unirme a Discord<svg aria-hidden="true"><use href="#i-externo"/></svg></a>
